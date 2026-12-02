@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>For Mbak Nisa</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main>
+      <p class="intro">coba buka se</p>
+
+      <audio id="birthday-song" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg" />
+      </audio>
+
+      <input type="checkbox" id="open" aria-label="Open the letter" />
+      <label class="envelope" for="open">
+        <span class="flap"></span>
+        <span class="seal">♥</span>
+        <span class="pocket"></span>
+      </label>
+
+      <!-- edit the greeting here -->
+      <article class="card">
+        <strong>Happy Birthday!</strong>
+        <em>Mbak Nisa</em>
+        <p>
+          Semoga kalo ngumpul" gapernah telat y.<br />
+          Semoga kuliahnya lancar,<br />
+          dan dapet tempat magang yang baik yang bisa membuka gerbang kesuksesan
+          di masa depan nanti(info loker pls).
+        </p>
+        <span class="sign">maap telat</span>
+      </article>
+    </main>
+
+    <script>
+      const openLetter = document.getElementById("open");
+      const birthdaySong = document.getElementById("birthday-song");
+      birthdaySong.volume = 0.3;
+
+      openLetter.addEventListener("change", () => {
+        if (openLetter.checked) {
+          birthdaySong.play().catch(() => {});
+        } else {
+          birthdaySong.pause();
+        }
+      });
+    </script>
+  </body>
+</html>
